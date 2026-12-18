@@ -1,459 +1,576 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<title>Folk Forum</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folk Forum</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap" rel="stylesheet">
 
-<style>
-body {
-  background:rgb(46, 149, 26);
-  color:white;
-  font-family:"Arvo", serif;
-  margin: 5px;
-}
-img{
-  object-fit: cover;
-}
-ul {
-  list-style:none;
-  padding:0;
-  max-width:700px;
-  margin:20px auto;
-}
-summary::before {
-  content: "\f107"; /* Font Awesome chevron */
-  font-family: FontAwesome;
-  position: absolute;
-  left: 10px;      /* push arrow farther left */
-  top: 50%;
-  transform: translateY(-50%) rotate(0deg);
-  font-size: 1.2em;
-  transition: transform 0.25s ease;
-  pointer-events: none;
-}
+  <style>
+    body {
+      background: rgb(46, 149, 26);
+      color: white;
+      font-family: "Arvo", serif;
+      margin: 5px;
+    }
+
+    img {
+      object-fit: cover;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 700px;
+      margin: 20px auto;
+    }
+
+    summary::before {
+      content: "\f107";
+      /* Font Awesome chevron */
+      font-family: FontAwesome;
+      position: absolute;
+      left: 10px;
+      /* push arrow farther left */
+      top: 50%;
+      transform: translateY(-50%) rotate(0deg);
+      font-size: 1.2em;
+      transition: transform 0.25s ease;
+      pointer-events: none;
+    }
 
 
-details {
-  margin-bottom:20px;
-}
-summary::after {
-  content: "\f107"; /* Font Awesome chevron-down */
-  font-family: FontAwesome;
-  position: absolute;
-  right: 20%;
-  top: 50%;
-  transform: translateY(-50%) rotate(0deg);
-  transition: transform 0.25s ease;
-}
+    details {
+      margin-bottom: 20px;
+    }
 
-/* rotate arrow when open */
-details[open] summary::after {
-  transform: translateY(-50%) rotate(180deg);
-}
-summary {
-  position: relative;
-  font-size: 1.5em;
-  font-weight: bold;
-  
-  padding: 20px 40px 20px 60px; /* more left padding for text */
-  color: black;
-  cursor: pointer;
-  list-style: none;
-  z-index: 1;
-}
+    summary::after {
+      content: "\f107";
+      /* Font Awesome chevron-down */
+      font-family: FontAwesome;
+      position: absolute;
+      right: 20%;
+      top: 50%;
+      transform: translateY(-50%) rotate(0deg);
+      transition: transform 0.25s ease;
+    }
 
-summary::-webkit-details-marker {
-  display:none;
-}
+    /* rotate arrow when open */
+    details[open] summary::after {
+      transform: translateY(-50%) rotate(180deg);
+    }
 
-/* hand-cut paper base */
-.month summary::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:#f2f2f2;
-  z-index:-1;
-  box-shadow:0 4px 10px rgba(0,0,0,.25);
-  transform:rotate(-0.5deg);
-  transition:.25s ease;
-}
+    summary {
+      position: relative;
+      font-size: 1.5em;
+      font-weight: bold;
 
-.month summary:hover::before {
-  transform:rotate(0.8deg) scale(1.01);
-}
+      padding: 20px 40px 20px 60px;
+      /* more left padding for text */
+      color: black;
+      cursor: pointer;
+      list-style: none;
+      z-index: 1;
+    }
 
-/* unique shapes */
-.january summary::before {
-  clip-path:polygon(2% 12%,96% 4%,98% 30%,94% 86%,70% 92%,30% 96%,6% 88%,4% 30%);
-}
+    summary::-webkit-details-marker {
+      display: none;
+    }
 
-.february summary::before {
-  clip-path:polygon(4% 6%,92% 10%,96% 38%,88% 92%,54% 86%,20% 94%,6% 70%,8% 22%);
-}
+    /* hand-cut paper base */
+    .month summary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #f2f2f2;
+      z-index: -1;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
+      transform: rotate(-0.5deg);
+      transition: .25s ease;
+    }
 
-.march summary::before {
-  clip-path:polygon(6% 18%,94% 6%,98% 40%,90% 90%,60% 96%,28% 90%,2% 76%,4% 34%);
-}
+    .month summary:hover::before {
+      transform: rotate(0.8deg) scale(1.01);
+    }
 
-.april summary::before {
-  clip-path:polygon(2% 10%,90% 2%,98% 26%,92% 82%,68% 98%,34% 90%,6% 78%,8% 36%);
-}
+    /* unique shapes */
+    .january summary::before {
+      clip-path: polygon(2% 12%, 96% 4%, 98% 30%, 94% 86%, 70% 92%, 30% 96%, 6% 88%, 4% 30%);
+    }
 
-.may summary::before {
-  clip-path:polygon(6% 8%,96% 14%,92% 44%,96% 88%,62% 94%,26% 90%,4% 66%,8% 26%);
-}
+    .february summary::before {
+      clip-path: polygon(4% 6%, 92% 10%, 96% 38%, 88% 92%, 54% 86%, 20% 94%, 6% 70%, 8% 22%);
+    }
 
-.month-content {
-  margin-top:20px;
-}
+    .march summary::before {
+      clip-path: polygon(6% 18%, 94% 6%, 98% 40%, 90% 90%, 60% 96%, 28% 90%, 2% 76%, 4% 34%);
+    }
 
-.show-card {
-  margin-bottom:30px;
-  text-align:center;
-}
+    .april summary::before {
+      clip-path: polygon(2% 10%, 90% 2%, 98% 26%, 92% 82%, 68% 98%, 34% 90%, 6% 78%, 8% 36%);
+    }
 
-.polaroid {
-  width:200px;
-  margin:auto;
- 
-  border:2px solid white;
-  border-radius:5px;
-  box-shadow:0 4px 8px rgba(255,255,255,.2);
-  background-color: rgb(1, 56, 1);
-}
+    .may summary::before {
+      clip-path: polygon(6% 8%, 96% 14%, 92% 44%, 96% 88%, 62% 94%, 26% 90%, 4% 66%, 8% 26%);
+    }
 
-.container {
-  padding:0px;
-}
-.bandimg{
-  width:200px;
-  height: 200px;
-  
-}
-</style>
+    .month-content {
+      margin-top: 20px;
+    }
+
+    .show-card {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .polaroid {
+      width: 200px;
+      margin: auto;
+
+      border: 2px solid white;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(255, 255, 255, .2);
+      background-color: rgb(1, 56, 1);
+    }
+
+    .container {
+      padding: 0px;
+    }
+
+    .bandimg {
+      width: 200px;
+      height: 200px;
+
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- Home -->
-<div style="padding-bottom:40px;">
-  <i onclick="location.href='index.html'" class="fa fa-home w3-left w3-xxlarge"></i>
-</div>
+  <!-- Home -->
+  <div style="padding-bottom:40px;">
+    <i onclick="location.href='index.html'" class="fa fa-home w3-left w3-xxlarge"></i>
+  </div>
 
-<ul>
- <h3 style="text-align:center;">Folk Forum</h3>
- 
-  
-  
- <p style="text-align:center;">Fall/Winter 2026</p>
+  <ul>
+    <h3 style="text-align:center;">Folk Forum</h3>
 
 
- 
-<!-- JANUARY -->
+
+    <p style="text-align:center;">Fall/Winter 2026</p>
 
 
-<!-- FEBRUARY -->
-<li>
-<details class="month february">
-  <summary>October</summary>
-  <div class="month-content">
 
-    <div class="show-card">
-      <p style="margin-bottom: 3px;">Friday<br>October 9th</p>
-      <div onclick="location.href='jesus.html'" class="polaroid w3-button">
-        <img src="images2/sleeping jesus.webp"class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Sleeping Jesus</p>
+    <!-- JANUARY -->
+
+
+    <!-- FEBRUARY -->
+    <li>
+      <details class="month february">
+        <summary>October</summary>
+        <div class="month-content">
+
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Friday<br>October 9th</p>
+            <div onclick="location.href='jesus.html'" class="polaroid w3-button">
+              <img src="images2/sleeping jesus.webp" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Sleeping Jesus</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Friday<br>October 16th</p>
+            <div onclick="location.href='dea.html'" class="polaroid w3-button">
+              <img src="images2/jason.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Jason Dea West</p>
+              </div>
+            </div>
+          </div>
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Sunday<br>October 18th</p>
+            <div onclick="location.href='dean.html'" class="polaroid w3-button">
+              <img src="images/dean.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Dean Magraw:<br>Songs of Community</p>
+              </div>
+            </div>
+          </div>
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>October 24th</p>
+            <div onclick="location.href='nelson.html'" class="polaroid w3-button">
+              <img src="images/danceicon.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Community Dance <br>Nelson WI </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Friday<br>October 30th</p>
+            <div onclick="location.href='pop.html'" class="polaroid w3-button">
+              <img src="images2/Pop.webp" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Pop Wagner</p>
+              </div>
+            </div>
+          </div>
+
+
+
         </div>
-      </div>
-    </div>
+      </details>
+    </li>
 
-       <div class="show-card">
-      <p style="margin-bottom: 3px;">Friday<br>October 16th</p>
-      <div onclick="location.href='dea.html'" class="polaroid w3-button">
-        <img src="images2/jason.jpg"class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Jason Dea West</p>
-        </div>
-      </div>
-    </div>
-   <div class="show-card">
-      <p style="margin-bottom: 3px;">Sunday<br>October 18th</p>
-      <div onclick="location.href='dean.html'" class="polaroid w3-button">
-        <img src="images/dean.jpg"class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Dean Magraw:<br>Songs of Community</p>
-        </div>
-      </div>
-    </div>
-     <div  class="show-card">
-      <p style="margin-bottom: 3px;">Saturday<br>October 24th</p>
-      <div onclick="location.href='nelson.html'" class="polaroid w3-button">
-        <img src="images/danceicon.jpg"class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Community Dance <br>Nelson WI  </p>
-        </div>
-      </div>
-    </div>
+    <!-- MARCH -->
+    <li>
+      <details class="month march">
+        <summary>November</summary>
+        <div class="month-content">
 
-    <div  class="show-card">
-      <p style="margin-bottom: 3px;">Friday<br>October 30th</p>
-      <div onclick="location.href='pop.html'" class="polaroid w3-button">
-        <img src="images2/Pop.webp"class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Pop Wagner</p>
-        </div>
-      </div>
-    </div>
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Friday<br>November 6th</p>
+            <div onclick="location.href='steam.html'" class="polaroid w3-button">
+              <img src="images2/steamgood.JPG" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Steam Machine</p>
+              </div>
+            </div>
+          </div>
 
-    
+          <div style="color: red;" class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>November 14th <br>show cancelled</p>
+            <div onclick="location.href='swithback.html'" class="polaroid w3-button">
+              <img src="images2/switchback.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:line-through;">switchback</p>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Sunday<br>November 22nd</p>
+            <div onclick="location.href='creekbed.html'" class="polaroid w3-button">
+              <img src="images2/cartergood.webp" class="bandimg" style="width:100%;object-position: right;">
+              <div class="container">
+                <p style="text-decoration:underline;">Creekbed Carter Hogan</p>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div style="display: none;" class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>March 28th</p>
+            <div onclick="location.href='sweetmilk.html'" class="polaroid w3-button">
+              <img src="images/smap2.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Sweet Milk & Peaches</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </details>
+    </li>
+
+    <!-- APRIL -->
+    <li>
+      <details class="month april">
+        <summary>December</summary>
+        <div class="month-content">
+
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Sunday<br>December 13th</p>
+            <div onclick="location.href='carol.html'" class="polaroid w3-button">
+              <img src="images2/carol.jpg" class="bandimg">
+              <div class="container">
+                <p style="text-decoration:underline;">A Very Good <br> Christmas Carol</p>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Friday<br>December 18th</p>
+            <div onclick="location.href='clover.html'" class="polaroid w3-button">
+              <img src="images2/clover2.jpg" class="bandimg">
+              <div class="container">
+                <p style="text-decoration:underline;">Clover and Bee </p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: none;" class="show-card">
+            <p style="margin-bottom: 3px;">Friday<br>April 17th</p>
+            <div onclick="location.href='harold.html'" class="polaroid w3-button">
+              <img src="images/harold.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Hurricane Harold <br> & Jeff Ray</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: none;" class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>April 18th</p>
+            <div onclick="location.href='lone.html'" class="polaroid w3-button">
+              <img src="images/lone.jpeg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Lone Piñon</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: none;" class="show-card">
+            <p style="margin-bottom: 3px;">Sunday<br>April 19th</p>
+            <div onclick="location.href='acker.html'" class="polaroid w3-button">
+              <img src="images/acker.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Chris Acker and <br> The Growing Boys <br> with The Montvales</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </details>
+    </li>
+
+    <!-- MAY -->
+    <li>
+      <details class="month may">
+        <summary>January</summary>
+        <div class="month-content">
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>January 9</p>
+            <div onclick="location.href='erik.html'" class="polaroid w3-button">
+              <img src="images2/ericicon.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Erik Koskinen</p>
+              </div>
+            </div>
+          </div>
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>January 16</p>
+            <div onclick="location.href='huckfelt.html'" class="polaroid w3-button">
+              <img src="images/davidicongood.png" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">David Huckfelt</p>
+              </div>
+            </div>
+          </div>
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>January 23</p>
+            <div onclick="location.href='sweetmilk.html'" class="polaroid w3-button">
+<img src="images3/stop.jpg" class="bandimg" style="width:100%" id="showImage">               
+              <div class="container">
+                <p style="text-decoration:underline;">The Stop & Listen<br>Sweet Milk and Peaches</p>
+              </div>
+            </div>
+          </div>
+          <div style="display: none;" class="show-card">
+            <p style="margin-bottom: 3px;">Friday<br>May 29th</p>
+            <div onclick="location.href='paper.html'" class="polaroid w3-button">
+              <img src="images/paper.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Paper Wings</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </li>
+ <li style="display: none;">
+      <details class="month february">
+        <summary>February</summary>
+        <div class="month-content">
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>February 6</p>
+            <div onclick="location.href='dean+b.html'" class="polaroid w3-button">
+              <img src="images/bruce.jpeg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Bruce Henry</p>
+              </div>
+            </div>
+          </div>
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>February 27</p>
+            <div onclick="location.href='halfbaked.html'" class="polaroid w3-button">
+              <img src="images3/halfbaked.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Half Baked</p>
+              </div>
+            </div>
+          </div>
+          <div style="display: none;" class="show-card">
+            <p style="margin-bottom: 3px;">Friday<br>January 23</p>
+            <div onclick="location.href='dean+joe.html'" class="polaroid w3-button">
+<img src="images3/stop.jpg" class="bandimg" style="width:100%" id="showImage">               
+<div class="container">
+                <p style="text-decoration:underline;"> The Stop & Listen<br>Sweet Milk and Peaches</p>
+              </div>
+            </div>
+          </div>
+          <div style="display: none;" class="show-card">
+            <p style="margin-bottom: 3px;">Friday<br>May 29th</p>
+            <div onclick="location.href='paper.html'" class="polaroid w3-button">
+              <img src="images/paper.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Paper Wings</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </li>
+    <li style="display: none;">
+      <details class="month february">
+        <summary>March</summary>
+        <div class="month-content">
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>March 13</p>
+            <div onclick="location.href='betty.html'" class="polaroid w3-button">
+              <img src="images/bruce.jpeg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Betty Won't</p>
+              </div>
+            </div>
+          </div>
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Friday<br>March 19</p>
+            <div onclick="location.href='huckfelt.html'" class="polaroid w3-button">
+              <img src="images/davidicongood.png" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Jeffery Martin</p>
+              </div>
+            </div>
+          </div>
+          <div class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>March 20</p>
+            <div onclick="location.href='dean+joe.html'" class="polaroid w3-button">
+              <img src="images3/stop.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Dean Magraw</p>
+              </div>
+            </div>
+          </div>
+          <div style="display: none;" class="show-card">
+            <p style="margin-bottom: 3px;">Friday<br>March 26</p>
+            <div onclick="location.href='paper.html'" class="polaroid w3-button">
+              <img src="images/paper.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">Mike Munson</p>
+              </div>
+            </div>
+          </div>
+                <div style="display: none;" class="show-card">
+            <p style="margin-bottom: 3px;">Saturday<br>March 27</p>
+            <div onclick="location.href='paper.html'" class="polaroid w3-button">
+              <img src="images/paper.jpg" class="bandimg" style="width:100%">
+              <div class="container">
+                <p style="text-decoration:underline;">High 48s</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </li>
+  </ul>
+  <div style="max-width:700px;padding-top: 50px; margin:auto; font-size:1.05em; line-height:1.6;">
+
+    <h3 style="text-align:center; margin-bottom:20px;">All Upcoming Shows</h3>
+
+
+
+    <p>
+      <strong>October</strong><br>
+      <a href="jesus.html">Oct 9 – Sleeping Jesus</a><br>
+      <a href="dea.html">Oct 16 – Jason Dea West</a><br>
+      <a href="dean.html">Oct 18 – Dean Magraw: Songs of Community</a><br>
+      <a href="nelson.html">Oct 24 – Nelson Community Dance</a><br>
+      <a href="pop.html">Oct 30 – Pop Wagner Trio</a>
+    </p>
+
+    <p>
+      <strong>November</strong><br>
+      <a href="steam.html">Nov 6 – Steam Machine</a><br>
+      <a style="color: red;" href="switchback.html">Nov 14 – Switchback (show cancelled)</a><br>
+      <a href="creekbed.html">Nov 22 – Creekbed Carter Hogan</a>
+
+    </p>
+
+    <p>
+      <strong>December</strong><br>
+      <a href="carol.html">Dec 13 – A Very Good Christmas Carol</a><br>
+      <a href="clover.html">Dec 18 – Clover and Bee</a>
+
+    </p>
+
+    <p>
+      <strong>January</strong><br>
+      <a href="huckfelt.html">Jan 9 – Erik Koskinen</a><br>
+      <a href="huckfelt.html">Jan 16 – David Huckfelt</a><br>
+    </p>
 
   </div>
-</details>
-</li>
+  <script>
+     const images = [
+    "images3/stop.jpg",
+    "images/smap2.jpg"
+  ];
 
-<!-- MARCH -->
-<li>
-<details class="month march">
-  <summary>November</summary>
-  <div class="month-content">
+  let currentImage = 0;
 
-    <div class="show-card">
-      <p style="margin-bottom: 3px;">Friday<br>November 6th</p>
-      <div onclick="location.href='steam.html'" class="polaroid w3-button">
-        <img src="images2/steamgood.JPG"class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Steam Machine</p>
-        </div>
-      </div>
-    </div>
+  setInterval(function() {
+    currentImage = (currentImage + 1) % images.length;
+    document.getElementById("showImage").src = images[currentImage];
+  }, 1500); 
+    function swapImages(imgId, image1, image2, interval = 2000) {
+      const img = document.getElementById(imgId);
+      if (!img) return;
 
-    <div style="color: red;" class="show-card">
-      <p style="margin-bottom: 3px;">Saturday<br>November 14th <br>show cancelled</p>
-      <div onclick="location.href='swithback.html'" class="polaroid w3-button">
-        <img  src="images2/switchback.jpg" class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:line-through;">switchback</p>
-        </div>
-      </div>
-    </div>
+      let showingFirst = true;
 
-
-
-    <div class="show-card">
-      <p style="margin-bottom: 3px;">Sunday<br>November 22nd</p>
-      <div onclick="location.href='creekbed.html'" class="polaroid w3-button">
-        <img src="images2/cartergood.webp" class="bandimg" style="width:100%;object-position: right;">
-        <div class="container">
-          <p style="text-decoration:underline;">Creekbed Carter Hogan</p>
-        </div>
-      </div>
-    </div>
-
-   
-
-    <div style="display: none;" class="show-card">
-      <p style="margin-bottom: 3px;">Saturday<br>March 28th</p>
-      <div onclick="location.href='sweetmilk.html'" class="polaroid w3-button">
-        <img src="images/smap2.jpg" class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Sweet Milk & Peaches</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</details>
-</li>
-
-<!-- APRIL -->
-<li >
-<details class="month april">
-  <summary>December</summary>
-  <div class="month-content">
-
-    <div class="show-card">
-      <p style="margin-bottom: 3px;">Sunday<br>December 13th</p>
-      <div onclick="location.href='carol.html'" class="polaroid w3-button">
-        <img src="images2/carol.jpg" class="bandimg" >
-        <div class="container">
-          <p style="text-decoration:underline;">A Very Good <br> Christmas Carol</p>
-         
-        </div>
-      </div>
-    </div>
-
-    <div class="show-card">
-      <p style="margin-bottom: 3px;">Friday<br>December 18th</p>
-      <div onclick="location.href='clover.html'"  class="polaroid w3-button">
-        <img src="images2/clover2.jpg" class="bandimg" >
-        <div class="container">
-          <p style="text-decoration:underline;">Clover and Bee </p>
-        </div>
-      </div>
-    </div>
-
-    <div style="display: none;" class="show-card">
-      <p style="margin-bottom: 3px;">Friday<br>April 17th</p>
-      <div onclick="location.href='harold.html'" class="polaroid w3-button">
-        <img src="images/harold.jpg" class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Hurricane Harold <br> & Jeff Ray</p>
-        </div>
-      </div>
-    </div>
-
-    <div style="display: none;" class="show-card">
-      <p style="margin-bottom: 3px;">Saturday<br>April 18th</p>
-      <div onclick="location.href='lone.html'" class="polaroid w3-button">
-        <img src="images/lone.jpeg" class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Lone Piñon</p>
-        </div>
-      </div>
-    </div>
-
-    <div style="display: none;" class="show-card">
-      <p style="margin-bottom: 3px;">Sunday<br>April 19th</p>
-      <div onclick="location.href='acker.html'" class="polaroid w3-button">
-        <img src="images/acker.jpg" class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Chris Acker and <br> The Growing Boys <br> with The Montvales</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</details>
-</li>
-
-<!-- MAY -->
-<li >
-<details class="month may">
-  <summary>January</summary>
-  <div class="month-content">
-       <div class="show-card">
-      <p style="margin-bottom: 3px;">Saturday<br>January 9</p>
-      <div onclick="location.href='erik.html'" class="polaroid w3-button">
-        <img src="images2/ericicon.jpg" class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Erik Koskinen</p>
-        </div>
-      </div>
-    </div>
-      <div class="show-card">
-      <p style="margin-bottom: 3px;">Saturday<br>January 16</p>
-      <div onclick="location.href='huckfelt.html'" class="polaroid w3-button">
-        <img src="images/davidicongood.png" class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">David Huckfelt</p>
-        </div>
-      </div>
-    </div>
-     <div style="display: none;" class="show-card">
-      <p style="margin-bottom: 3px;">Sunday<br>May 10th</p>
-      <div onclick="location.href='dean+joe.html'" class="polaroid w3-button">
-        <img src="images/dean2.jpg" class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Dean Magraw <br> & Joe Schwen</p>
-        </div>
-      </div>
-    </div>
-    <div style="display: none;" class="show-card">
-      <p style="margin-bottom: 3px;">Friday<br>May 29th</p>
-      <div onclick="location.href='paper.html'" class="polaroid w3-button">
-        <img src="images/paper.jpg" class="bandimg" style="width:100%">
-        <div class="container">
-          <p style="text-decoration:underline;">Paper Wings</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</details>
-</li>
-
-</ul>
-<div style="max-width:700px;padding-top: 50px; margin:auto; font-size:1.05em; line-height:1.6;">
-
-  <h3 style="text-align:center; margin-bottom:20px;">All Upcoming Shows</h3>
-
- 
-
-  <p>
-    <strong>October</strong><br>
-    <a href="jesus.html">Oct 9 – Sleeping Jesus</a><br>
-    <a href="dea.html">Oct 16 – Jason Dea West</a><br>
-    <a href="dean.html">Oct 18 – Dean Magraw: Songs of Community</a><br>
-    <a href="nelson.html">Oct 24 – Nelson Community Dance</a><br>
-     <a href="pop.html">Oct 30 – Pop Wagner Trio</a>
-  </p>
-
-  <p>
-    <strong>November</strong><br>
-    <a href="steam.html">Nov 6 – Steam Machine</a><br>
-    <a style="color: red;" href="switchback.html">Nov 14 – Switchback (show cancelled)</a><br>
-    <a href="creekbed.html">Nov 22 – Creekbed Carter Hogan</a>
-    
-  </p>
-
-  <p>
-    <strong>December</strong><br>
-    <a href="carol.html">Dec 13 – A Very Good Christmas Carol</a><br>
-    <a href="clover.html">Dec 18 – Clover and Bee</a>
-    
-  </p>
-
-  <p>
-    <strong>January</strong><br>
-    <a href="huckfelt.html">Jan  9 – Erik Koskinen</a><br>
-    <a href="huckfelt.html">Jan 16 – David Huckfelt</a><br>
-  </p>
-  
-</div>
-<script>
-function swapImages(imgId, image1, image2, interval = 2000) {
-    const img = document.getElementById(imgId);
-    if (!img) return;
-
-    let showingFirst = true;
-
-    setInterval(() => {
+      setInterval(() => {
         img.src = showingFirst ? image2 : image1;
         showingFirst = !showingFirst;
-    }, interval);
-}
+      }, interval);
+    }
 
-document.addEventListener("DOMContentLoaded", () => {
-    // First image swap
-    swapImages(
+    document.addEventListener("DOMContentLoaded", () => {
+      // First image swap
+      swapImages(
         "change",
         "images/caitlin.jpg",
         "images/joe2.jpeg",
         2000
-    );
+      );
 
-    // Second image swap (different images, different element)
-    swapImages(
+      // Second image swap (different images, different element)
+      swapImages(
         "change2",
         "images/dean.jpg",
         "oldimgs/bruce2.webp",
         2000
-    );
-        swapImages(
+      );
+      swapImages(
         "change3",
         "images/sophie.webp",
         "images/betty .jpg",
         2000
-    );
-});
-</script>
+      );
+    });
+  </script>
 
 
 
 </body>
+
 </html>
