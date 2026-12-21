@@ -169,7 +169,7 @@
 
 
     <!-- FEBRUARY -->
-    <li>
+    <li style="display: none;">
       <details class="month february">
         <summary>October</summary>
         <div class="month-content">
@@ -229,7 +229,7 @@
     </li>
 
     <!-- MARCH -->
-    <li>
+    <li style="display: none;">
       <details class="month march">
         <summary>November</summary>
         <div class="month-content">
@@ -387,7 +387,7 @@
         </div>
       </details>
     </li>
- <li style="display: none;">
+ <li>
       <details class="month february">
         <summary>February</summary>
         <div class="month-content">
@@ -430,14 +430,14 @@
         </div>
       </details>
     </li>
-    <li style="display: none;">
+    <li >
       <details class="month february">
         <summary>March</summary>
         <div class="month-content">
           <div class="show-card">
             <p style="margin-bottom: 3px;">Saturday<br>March 13</p>
             <div onclick="location.href='betty.html'" class="polaroid w3-button">
-              <img src="images/bruce.jpeg" class="bandimg" style="width:100%">
+              <img src="images3/betty1.jpeg" class="bandimg" style="width:100%">
               <div class="container">
                 <p style="text-decoration:underline;">Betty Won't</p>
               </div>
@@ -445,14 +445,14 @@
           </div>
           <div class="show-card">
             <p style="margin-bottom: 3px;">Friday<br>March 19</p>
-            <div onclick="location.href='huckfelt.html'" class="polaroid w3-button">
-              <img src="images/davidicongood.png" class="bandimg" style="width:100%">
+            <div onclick="location.href='jeffrey.html'" class="polaroid w3-button">
+              <img src="images3/jeff2.jpg" id="showImage2" class="bandimg" style="width:100%">
               <div class="container">
-                <p style="text-decoration:underline;">Jeffery Martin</p>
+                <p style="text-decoration:underline;">Jeffery Martin <br><span style="font-size: smaller;">w/ special guest Anna Tivel</span></p>
               </div>
             </div>
           </div>
-          <div class="show-card">
+          <div class="show-card" style="display: none;" >
             <p style="margin-bottom: 3px;">Saturday<br>March 20</p>
             <div onclick="location.href='dean+joe.html'" class="polaroid w3-button">
               <img src="images3/stop.jpg" class="bandimg" style="width:100%">
@@ -489,61 +489,48 @@
 
 
 
-    <p>
-      <strong>October</strong><br>
-      <a href="jesus.html">Oct 9 – Sleeping Jesus</a><br>
-      <a href="dea.html">Oct 16 – Jason Dea West</a><br>
-      <a href="dean.html">Oct 18 – Dean Magraw: Songs of Community</a><br>
-      <a href="nelson.html">Oct 24 – Nelson Community Dance</a><br>
-      <a href="pop.html">Oct 30 – Pop Wagner Trio</a>
-    </p>
+ 
 
-    <p>
-      <strong>November</strong><br>
-      <a href="steam.html">Nov 6 – Steam Machine</a><br>
-      <a style="color: red;" href="switchback.html">Nov 14 – Switchback (show cancelled)</a><br>
-      <a href="creekbed.html">Nov 22 – Creekbed Carter Hogan</a>
+  
 
-    </p>
 
-    <p>
-      <strong>December</strong><br>
-      <a href="carol.html">Dec 13 – A Very Good Christmas Carol</a><br>
-      <a href="clover.html">Dec 18 – Clover and Bee</a>
-
-    </p>
 
     <p>
       <strong>January</strong><br>
       <a href="erik2.html">Jan 9 – Erik Koskinen</a><br>
       <a href="huckfelt.html">Jan 16 – David Huckfelt</a><br>
     </p>
+    <p>
+      <strong>February</strong><br>
+      <a href="dean+b.html">Feb  6 – Bruce Heney & Dean Magraw</a><br>
+      <a href="halfbaked.html">Feb 27 – Half Baked</a>
 
+    </p>
+       <p>
+      <strong>March</strong><br>
+      <a href="betty.html">Mar 13 – Betty Won't & Doric</a><br>
+      <a href="jeffrey.html">Mar 19 – Jeffery Martin w/ special guest Anna Tivel</a><br>
+    </p>
   </div>
   <script>
-     const images = [
-    "images3/stop.jpg",
-    "images/smap2.jpg"
-  ];
+ 
 
-  let currentImage = 0;
+function swapImages(imgId, image1, image2, interval = 1500) {
+  const img = document.getElementById(imgId);
+  if (!img) return;
 
-  setInterval(function() {
-    currentImage = (currentImage + 1) % images.length;
-    document.getElementById("showImage").src = images[currentImage];
-  }, 1500); 
-    function swapImages(imgId, image1, image2, interval = 2000) {
-      const img = document.getElementById(imgId);
-      if (!img) return;
+  let showingFirst = true;
 
-      let showingFirst = true;
+  setInterval(() => {
+    img.src = showingFirst ? image2 : image1;
+    showingFirst = !showingFirst;
+  }, interval);
+}
 
-      setInterval(() => {
-        img.src = showingFirst ? image2 : image1;
-        showingFirst = !showingFirst;
-      }, interval);
-    }
+swapImages("showImage", "images3/stop.jpg", "images/smap2.jpg");
+swapImages("showImage2", "images3/jeff2.jpg", "images3/annat.jpg");
 
+// If you want to use the function for a third location, just add another call.
     document.addEventListener("DOMContentLoaded", () => {
       // First image swap
       swapImages(
