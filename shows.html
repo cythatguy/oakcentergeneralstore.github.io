@@ -369,13 +369,13 @@
           <div class="show-card">
             <p style="margin-bottom: 3px;">Saturday<br>January 23</p>
             <div onclick="location.href='sweetmilk.html'" class="polaroid w3-button">
-<img src="images3/stop.jpg" class="bandimg" style="width:100%" id="showImage">               
+              <img src="images3/stop.jpg" class="bandimg" style="width:100%" id="showImage">
               <div class="container">
                 <p style="text-decoration:underline;">The Stop & Listen<br>Sweet Milk and Peaches</p>
               </div>
             </div>
           </div>
-          <div  class="show-card">
+          <div class="show-card">
             <p style="margin-bottom: 3px;">Friday<br>January 29</p>
             <div onclick="location.href='ross.html'" class="polaroid w3-button">
               <img src="images3/ross.png" id="showImage3" class="bandimg" style="width:100%">
@@ -387,7 +387,7 @@
         </div>
       </details>
     </li>
- <li>
+    <li>
       <details class="month february">
         <summary>February</summary>
         <div class="month-content">
@@ -412,8 +412,8 @@
           <div style="display: none;" class="show-card">
             <p style="margin-bottom: 3px;">Friday<br>January 23</p>
             <div onclick="location.href='dean+joe.html'" class="polaroid w3-button">
-<img src="images3/stop.jpg" class="bandimg" style="width:100%" id="showImage">               
-<div class="container">
+              <img src="images3/stop.jpg" class="bandimg" style="width:100%" id="showImage">
+              <div class="container">
                 <p style="text-decoration:underline;"> The Stop & Listen<br>Sweet Milk and Peaches</p>
               </div>
             </div>
@@ -430,7 +430,7 @@
         </div>
       </details>
     </li>
-    <li >
+    <li>
       <details class="month february">
         <summary>March</summary>
         <div class="month-content">
@@ -448,11 +448,12 @@
             <div onclick="location.href='jeffrey.html'" class="polaroid w3-button">
               <img src="images3/jeff2.jpg" id="showImage2" class="bandimg" style="width:100%">
               <div class="container">
-                <p style="text-decoration:underline;">Jeffrey Martin <br><span style="font-size: smaller;">w/ special guest Anna Tivel</span></p>
+                <p style="text-decoration:underline;">Jeffrey Martin <br><span style="font-size: smaller;">w/ special
+                    guest Anna Tivel</span></p>
               </div>
             </div>
           </div>
-          <div class="show-card" style="display: none;" >
+          <div class="show-card" style="display: none;">
             <p style="margin-bottom: 3px;">Saturday<br>March 20</p>
             <div onclick="location.href='dean+joe.html'" class="polaroid w3-button">
               <img src="images3/stop.jpg" class="bandimg" style="width:100%">
@@ -461,16 +462,16 @@
               </div>
             </div>
           </div>
-          <div style="display: none;" class="show-card">
+          <div  class="show-card">
             <p style="margin-bottom: 3px;">Friday<br>March 26</p>
-            <div onclick="location.href='paper.html'" class="polaroid w3-button">
-              <img src="images/paper.jpg" class="bandimg" style="width:100%">
+            <div onclick="location.href='mike.html'" class="polaroid w3-button">
+              <img src="images3/mike.JPG" class="bandimg" style="width:100%">
               <div class="container">
                 <p style="text-decoration:underline;">Mike Munson</p>
               </div>
             </div>
           </div>
-                <div style="display: none;" class="show-card">
+          <div style="display: none;" class="show-card">
             <p style="margin-bottom: 3px;">Saturday<br>March 27</p>
             <div onclick="location.href='paper.html'" class="polaroid w3-button">
               <img src="images/paper.jpg" class="bandimg" style="width:100%">
@@ -489,9 +490,9 @@
 
 
 
- 
 
-  
+
+
 
 
 
@@ -499,40 +500,41 @@
       <strong>January</strong><br>
       <a href="erik2.html">Jan 9 – Erik Koskinen</a><br>
       <a href="huckfelt.html">Jan 16 – David Huckfelt</a><br>
-       <a href="ross.html">Jan 29 – Ross Thorn, Maisy Owen, Jordan Day</a><br>
+      <a href="ross.html">Jan 29 – Ross Thorn, Maisy Owen, Jordan Day</a><br>
     </p>
     <p>
       <strong>February</strong><br>
-      <a href="dean+b.html">Feb  6 – Bruce Heney & Dean Magraw</a><br>
+      <a href="dean+b.html">Feb 6 – Bruce Heney & Dean Magraw</a><br>
       <a href="halfbaked.html">Feb 27 – Half Baked</a>
 
     </p>
-       <p>
+    <p>
       <strong>March</strong><br>
       <a href="betty.html">Mar 13 – Betty Won't & Doric</a><br>
       <a href="jeffrey.html">Mar 19 – Jeffrey Martin w/ special guest Anna Tivel</a><br>
+      <a href="mike.html">Mar 26 – Mike Munson Trio</a><br>
     </p>
   </div>
   <script>
- 
 
-function swapImages(imgId, image1, image2, interval = 1500) {
-  const img = document.getElementById(imgId);
-  if (!img) return;
 
-  let showingFirst = true;
+    function swapImages(imgId, image1, image2, interval = 1500) {
+      const img = document.getElementById(imgId);
+      if (!img) return;
 
-  setInterval(() => {
-    img.src = showingFirst ? image2 : image1;
-    showingFirst = !showingFirst;
-  }, interval);
-}
+      let showingFirst = true;
 
-swapImages("showImage", "images3/stop.jpg", "images/smap2.jpg");
-swapImages("showImage2", "images3/jeff2.jpg", "images3/annat.jpg");
-swapImages("showImage3", "images3/ross.png", "images3/maisy.jpg");
+      setInterval(() => {
+        img.src = showingFirst ? image2 : image1;
+        showingFirst = !showingFirst;
+      }, interval);
+    }
 
-// If you want to use the function for a third location, just add another call.
+    swapImages("showImage", "images3/stop.jpg", "images/smap2.jpg");
+    swapImages("showImage2", "images3/jeff2.jpg", "images3/annat.jpg");
+    swapImages("showImage3", "images3/ross.png", "images3/maisy.jpg");
+
+    // If you want to use the function for a third location, just add another call.
     document.addEventListener("DOMContentLoaded", () => {
       // First image swap
       swapImages(
