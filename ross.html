@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>January 29 Show</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+body, h1,h2,h3,h4,h5,h6 {font-family: "Arvo", serif; color: white;}
+.w3-row-padding img {margin-bottom: 12px}
+.bgimg {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url(images3/jordan.jpeg);
+  min-height: 100%;
+  background-color: black;
+}
+.blink-border {
+  
+  border: 3px dotted gold;          /* initial gold dotted border */
+  border-radius: 8px;                /* optional rounded corners */
+  animation: blink-border 2.5s infinite;
+  padding: 5px;                       /* adjust as needed */
+}
+
+/* Only the border “blinks” by changing color */
+@keyframes blink-border {
+  0%, 50%, 100% {
+    border-color: gold;
+  }
+  25%, 75% {
+    border-color: transparent; /* border disappears temporarily */
+  }
+}
+</style>
+</head>
+<body style="background-color: black;">
+
+<!-- Sidebar with image -->
+<nav class="w3-sidebar w3-hide-medium w3-hide-small" style="width:40%">
+  <div class="bgimg"></div>
+</nav>
+
+<!-- Hidden Sidebar (reveals when clicked on menu icon)-->
+<nav class="w3-sidebar w3-black w3-animate-right w3-xxlarge" style="display:none;padding-top:150px;right:0;z-index:2" id="mySidebar">
+  <a href="javascript:void(0)" onclick="closeNav()" class="w3-button w3-black w3-xxxlarge w3-display-topright" style="padding:0 12px;">
+    <i class="fa fa-remove"></i>
+  </a>
+  <div class="w3-bar-block w3-center">
+    <a href="#" class="w3-bar-item w3-button w3-text-grey w3-hover-black" onclick="closeNav()">Home</a>
+    <a href="#portfolio" class="w3-bar-item w3-button w3-text-grey w3-hover-black" onclick="closeNav()">Portfolio</a>
+    <a href="#about" class="w3-bar-item w3-button w3-text-grey w3-hover-black" onclick="closeNav()">About</a>
+    <a href="#contact" class="w3-bar-item w3-button w3-text-grey w3-hover-black" onclick="closeNav()">Contact</a>
+  </div>
+</nav>
+
+<!-- Page Content -->
+<div class="w3-main w3-padding-large" style="margin-left:40%">
+
+
+
+  <!-- Header -->
+      <i onclick="location.href='shows.html'" class="fa fa-arrow-left w3-left w3-large"></i>
+  <header class="w3-container w3-center blink-border" style="padding:50px 10px 0px 10;max-width: 350px;margin: auto;margin-top: 60px;" id="home">
+    <h1 style="margin-bottom: 0px;font-size: 30px;">Folk Forum</h1>
+    <p style="margin-top: 0px; margin-bottom: 15px;">Presents:</p>
+    <p style="margin-top: 0px;" class="w3-xlarge">Ross Thorn,<br>Maisy Owen,<br>Jordan Day
+    </p>
+
+    <img src="images3/jordan.jpeg" id="change" class="w3-image w3-hide-large w3-round" style="aspect-ratio: 1;object-fit: cover;object-position: center; " width="" height="">
+  
+    
+  </header>  
+<div style="margin-top: 50px;" class="w3-center">
+
+  <p style="margin: 5px 0; font-weight: bold;">Oak Center General Store</p>
+  <p style="margin: 5px 0;">Friday, January 29 @ 7:30pm</p>
+
+  <button 
+    onclick="location.href='https://square.link/u/viOjmBqP'" 
+    type="button" 
+    class="w3-button w3-green w3-round-large w3-padding-large w3-hover-gold"
+    style="font-size:16px; min-width:200px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+    <i class="fa fa-ticket"></i> Buy Tickets
+  </button>
+
+</div>   
+
+  
+
+  <!-- About Section -->
+  <div class="w3-content w3-justify w3-text-grey w3-padding-32" id="about">
+    <h2>overview</h2>
+    <hr class="w3-opacity">
+    <h4>The Talent</h4>
+    <p><span style="font-weight: bold;">Ross Thorn</span><br>With a pastoral upbringing in northern Wisconsin, Ross Thorn’s music emanates as a warm and soulful hymn, waking up optimistically beside a snow-covered window. His sharply crafted and often humorous lyrics—distinctly reminiscent of great folk artists like John Prine—reveal internal struggles of empathy, questions of human character and virtue, and a search for hope, often finding solace in some unanticipated truth.</p>
+<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=4105086235/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/track=804493629/transparent=true/" seamless><a href="https://rossthorn.bandcamp.com/album/hugo">Hugo by Ross Thorn</a></iframe>
+    <p><span style="font-weight: bold;">Maisy Owen,</span><br>a Nashville native, has been surrounded by music and the art of songcraft just about all of her life. First came the viola at the age of 9, then guitar where she embraced fingerpicking while soaking in influences from Nick Drake, Bert Jansch, Mazzy Star and David Olney. Raised in a musical family, her father Gwil Owen is an Academy Award-nominated songwriter. <br> <br>
+Maisy’s unique sound, musical truth and stirring vocals inhabit Dark On A Sunny Day, her debut album released in May of 2026 on Tompkins Square and produced by Robin Eaton (known for his work with Jill Sobule). <br> <br>
+Drawn to melancholic melodies and dark poetic imagery, Dark On A Sunny Day has been garnering accolades from the likes of MOJO, Uncut, The Bluegrass Situation, KCRW, BBC Radio and Nashville Scene among others.</p>
+<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=4023899319/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://tompkinssquare.bandcamp.com/album/cicada">Cicada by Maisy Owen</a></iframe>
+<p><span style="font-weight: bold;">Jordan Day</span><br>Originally native to a rural swathe of the Pacific Northwest, Jordan Day has been on the move since the age of 18. First Texas, then North Carolina, he eventually landed in Nashville, Tennessee. <br><br>
+
+Far from the usual sound of music city, Jordan’s brand of country/folk music is reminiscent to the likes of Townes Van Zandt, Blaze Foley, and Merle Haggard. It is a stark contrast to what is heard on Lower Broadway in the current age. <br><br>
+
+Jordan’s close proximity to the American underground metal scene has made what some may call “strange” bedfellows for a country singer and guitar picker. With backing from Austin Lunn (Panopticon, Weft, Ahamkara), Charlie Anderson (Panopticon, Weft), and Andrea Morgan (Exulansis, The Keening, Weft) Jordan released his debut LP “Learning to be Empty,” in May of 2026. It’s eleven tracks of honest, raw explorations of topics such as substance abuse, sobriety, spiritual confusion, and heart sickness. The seams are rusted but the linings shine silver.</p>
+<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=2409143141/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/track=2698588088/transparent=true/" seamless><a href="https://jordanday1.bandcamp.com/album/learning-to-be-empty">Learning to be Empty by Jordan Day</a></iframe>
+<h4>Ticketing</h4>
+    <p>$21.50 online <br>$24.00 at the door</p>
+     <h4>Agenda</h4>
+    <ul>
+      <li>3:00-4:00 Doors</li>
+      <li>4:00-6:00 Music</li>
+     
+    </ul>
+    <h4>Location</h4>
+    <p>Address: 67011 hwy 63, Lake City, MN 55041</p>
+    <h4>Parking</h4>
+    <p>ONLY PARK ON EAST SIDE OF 82 (general store side of the gravel road)</p>
+    <p>refer to picture on homepage if confused</p>
+    <h4>Accessibility</h4>
+    <p>The music venue itself is only accessed via staircase. The show will be played over speakers on the main floor for anyone who cannot or wishes not to go upstairs. <br><br>Tickets are required only for guests that go upstairs.</p>
+
+    <h4>Any questions?</h4>
+   <p> phone: 616-260-4924 <br>
+    oakcentergeneralstoremn@gmail.com</p>
+    
+    
+    
+  <!-- End About Section -->
+  </div>
+
+  <!-- Portfolio Section -->
+  <div class="w3-padding-32 w3-content" id="portfolio">
+  <!-- End Portfolio Section --><iframe width="100%" height="315" src="https://www.youtube.com/embed/uW83FLQUO_M?si=6MX5j4q84EXQaXX_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe width="75%" height="315" src="https://www.youtube.com/embed/kYGII5jFpgw?si=hQmnpS9fLd2ZjgsD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+  
+<!-- END PAGE CONTENT -->
+</div>
+
+<script>
+// Open and close sidebar
+function openNav() {
+  document.getElementById("mySidebar").style.width = "60%";
+  document.getElementById("mySidebar").style.display = "block";
+}
+
+function closeNav() {
+  document.getElementById("mySidebar").style.display = "none";
+}
+</script>
+
+</body>
+</html>
